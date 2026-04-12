@@ -1,0 +1,230 @@
+/* App Styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Global transitions and small UI animations */
+:root {
+  --ui-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ui-duration: 200ms;
+}
+
+.page-fade {
+  animation: pageFade var(--ui-duration) var(--ui-ease) both;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-down {
+  animation: slideDown 220ms var(--ui-ease) both;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-cta {
+  background-color: var(--color-cta);
+  color: var(--text-on-cta);
+  border: none;
+}
+
+.btn-cta:hover {
+  filter: brightness(0.9);
+}
+
+.footer-link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--color-cta);
+}
+
+.btn-elevate {
+  transition: transform var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease);
+}
+.btn-elevate:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(59, 130, 246, 0.12); }
+
+.card-hover {
+  transition: transform var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease);
+}
+.card-hover:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); }
+
+/* Typography: use Poppins for headings, Inter for body */
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: rgba(17,24,39,1);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  letter-spacing: -0.01em;
+}
+
+.heading-hero { font-weight: 800; }
+.heading-bold { font-weight: 700; }
+.ui-regular { font-weight: 400; }
+.ui-semi { font-weight: 600; }
+
+/* Make bold buttons and key labels slightly heavier */
+.font-ui-strong { font-family: 'Poppins', Inter, sans-serif; font-weight: 700; }
+
+/* Improve contrast for small text */
+.muted { color: rgba(99,102,241,0.9); }
+
+/* Dark mode specific card and container styles */
+.dark-theme .card-hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+.dark-theme .btn-cta {
+  background-color: var(--color-cta);
+  color: var(--text-on-cta);
+}
+
+.dark-theme .btn-cta:hover {
+  filter: brightness(1.2);
+}
+
+/* Ensure proper contrast in dark mode */
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme h4,
+.dark-theme h5,
+.dark-theme h6 {
+  color: var(--color-accent);
+}
+
+/* Shadow adjustments for dark mode */
+.dark-theme .shadow-lg {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.dark-theme .shadow-md {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Better button contrast */
+.dark-theme button:not(.bg-gradient-to-r):not(.bg-gradient-to-l) {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+/* Modern Button Styles */
+.btn-modern {
+  position: relative;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-modern:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.btn-modern::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-modern:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Gradient Buttons */
+.btn-gradient {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.btn-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s;
+}
+
+.btn-gradient:hover::before {
+  left: 100%;
+}
+
+/* Icon Buttons */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-icon:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Text Buttons */
+.btn-text {
+  position: relative;
+  color: var(--color-cta);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-text::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-cta);
+  transition: width 0.3s ease;
+}
+
+.btn-text:hover::after {
+  width: 100%;
+}
+
